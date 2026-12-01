@@ -1,0 +1,166 @@
+/* ProtectedRoute.css */
+
+/* --- Reset & Base (scoped) --- */
+.unauthorized-container,
+.unauthorized-container * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- Page Background --- */
+.unauthorized-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+/* --- Card --- */
+.unauthorized-card {
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    padding: 3rem 2rem;
+    text-align: center;
+    animation: unauthorizedFadeIn 0.5s ease-out;
+}
+
+/* --- Big 403 Number --- */
+.unauthorized-card h1 {
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    letter-spacing: -2px;
+}
+
+/* --- Heading --- */
+.unauthorized-card h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2d2f45;
+    margin-bottom: 0.75rem;
+}
+
+/* --- Message --- */
+.unauthorized-card p {
+    font-size: 1rem;
+    color: #6b7087;
+    line-height: 1.6;
+    margin-bottom: 1.75rem;
+}
+
+/* --- Countdown Text --- */
+.unauthorized-card h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #4a4e69;
+    padding: 0.9rem 1rem;
+    background: #f7f8fc;
+    border: 1.5px solid #e2e5ee;
+    border-radius: 10px;
+}
+
+.unauthorized-card h3 span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 0.35rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 999px;
+    animation: countdownPulse 1s ease-in-out infinite;
+}
+
+/* --- Fade In Animation --- */
+@keyframes unauthorizedFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Countdown Pulse Animation --- */
+@keyframes countdownPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.5);
+    }
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 0 6px rgba(102, 126, 234, 0);
+    }
+}
+
+/* --- Loading Fallback (from ProtectedRoute) --- */
+.loading-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.loading-container h3 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffffff;
+    padding: 1rem 2rem;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+    animation: loadingPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes loadingPulse {
+    0%, 100% {
+        opacity: 0.7;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 480px) {
+    .unauthorized-card {
+        padding: 2rem 1.25rem;
+    }
+
+    .unauthorized-card h1 {
+        font-size: 3.5rem;
+    }
+
+    .unauthorized-card h2 {
+        font-size: 1.25rem;
+    }
+
+    .unauthorized-card p {
+        font-size: 0.9rem;
+    }
+
+    .unauthorized-card h3 {
+        font-size: 0.9rem;
+    }
+}

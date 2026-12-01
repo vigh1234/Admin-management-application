@@ -1,0 +1,198 @@
+/* AdminDashboard.css */
+
+/* --- Reset & Base (scoped to the dashboard) --- */
+.dashboard-container,
+.dashboard-container * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- Page Background & Centering --- */
+.dashboard-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --- Main Card --- */
+.dashboard-card {
+    width: 100%;
+    max-width: 900px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    padding: 2.5rem;
+    animation: dashboardFadeIn 0.5s ease-out;
+}
+
+/* --- Header Section --- */
+.dashboard-card h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2d2f45;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.dashboard-card h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin: 0.75rem auto 0;
+    border-radius: 2px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* --- Welcome Section --- */
+.dashboard-welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 2rem 0;
+    padding: 1.25rem;
+    background: #f7f8fc;
+    border-radius: 12px;
+    border: 1px solid #e2e5ee;
+}
+
+.dashboard-welcome h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #2d2f45;
+}
+
+.dashboard-welcome p {
+    font-size: 0.95rem;
+    color: #6b7087;
+}
+
+.dashboard-welcome p span {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    background: #ede9fe;
+    color: #6d28d9;
+    font-weight: 600;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    text-transform: capitalize;
+}
+
+/* --- Navigation --- */
+.dashboard-card nav ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.dashboard-card nav li {
+    display: flex;
+}
+
+.dashboard-card nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 1.5rem 1rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #4a4e69;
+    text-decoration: none;
+    background: #f7f8fc;
+    border: 2px solid #e2e5ee;
+    border-radius: 12px;
+    transition: all 0.25s ease;
+    text-align: center;
+}
+
+.dashboard-card nav a:hover {
+    background: #ffffff;
+    color: #667eea;
+    border-color: #667eea;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(102, 126, 234, 0.25);
+}
+
+.dashboard-card nav a:active {
+    transform: translateY(0);
+}
+
+.dashboard-card nav a:focus-visible {
+    outline: 3px solid rgba(102, 126, 234, 0.5);
+    outline-offset: 2px;
+}
+
+/* --- Logout Button --- */
+.dashboard-card > button {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    margin: 0 auto;
+    padding: 0.9rem 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.dashboard-card > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+}
+
+.dashboard-card > button:active {
+    transform: translateY(0);
+    opacity: 0.9;
+}
+
+.dashboard-card > button:focus-visible {
+    outline: 3px solid rgba(239, 68, 68, 0.5);
+    outline-offset: 2px;
+}
+
+/* --- Fade In Animation --- */
+@keyframes dashboardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 600px) {
+    .dashboard-card {
+        padding: 1.75rem 1.25rem;
+    }
+
+    .dashboard-card h1 {
+        font-size: 1.5rem;
+    }
+
+    .dashboard-card nav ul {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card nav a {
+        padding: 1.25rem 1rem;
+        font-size: 1rem;
+    }
+}

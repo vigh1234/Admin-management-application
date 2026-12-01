@@ -1,0 +1,199 @@
+/* UserTasks.css */
+
+/* --- Reset & Base (scoped) --- */
+.user-tasks-container,
+.user-tasks-container * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- Page Background --- */
+.user-tasks-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.user-tasks-inner {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* --- Page Title --- */
+.user-tasks-inner > h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    letter-spacing: 0.5px;
+}
+
+/* --- Tasks Panel --- */
+.user-tasks-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    padding: 2rem;
+    animation: userTasksFadeIn 0.5s ease-out;
+}
+
+/* ===== Tasks Grid ===== */
+.tasks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+/* --- Individual Task Card --- */
+.user-task-card {
+    background: #f7f8fc;
+    border: 1.5px solid #e2e5ee;
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.user-task-card:hover {
+    transform: translateY(-3px);
+    border-color: #667eea;
+    box-shadow: 0 10px 24px rgba(102, 126, 234, 0.2);
+}
+
+.user-task-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2d2f45;
+    margin-bottom: 0.25rem;
+}
+
+.user-task-card > p {
+    font-size: 0.9rem;
+    color: #6b7087;
+    line-height: 1.5;
+}
+
+/* Description clamped to 3 lines */
+.user-task-card .task-description {
+    color: #6b7087;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* --- Badges (priority & status) --- */
+.task-badge {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    border-radius: 999px;
+    line-height: 1.6;
+}
+
+/* Priority variants */
+.task-badge.priority-low {
+    background: #dcfce7;
+    color: #15803d;
+}
+.task-badge.priority-medium {
+    background: #fef9c3;
+    color: #a16207;
+}
+.task-badge.priority-high {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Status variants */
+.task-badge.status-pending {
+    background: #fef9c3;
+    color: #a16207;
+}
+.task-badge.status-in-progress {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+.task-badge.status-completed {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* --- Status Update Select --- */
+.user-task-card select {
+    width: 100%;
+    margin-top: 0.75rem;
+    padding: 0.7rem 2.5rem 0.7rem 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    font-family: inherit;
+    color: #333;
+    background: #ffffff;
+    border: 1.5px solid #e2e5ee;
+    border-radius: 8px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7087' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.user-task-card select:hover {
+    border-color: #667eea;
+}
+
+.user-task-card select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+/* Empty state */
+.tasks-grid:empty::after {
+    content: "You have no assigned tasks.";
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #9aa0b4;
+    font-size: 0.95rem;
+    padding: 2rem 0;
+}
+
+/* --- Fade In Animation --- */
+@keyframes userTasksFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 600px) {
+    .user-tasks-card {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .user-tasks-inner > h1 {
+        font-size: 1.5rem;
+    }
+
+    .tasks-grid {
+        grid-template-columns: 1fr;
+    }
+}

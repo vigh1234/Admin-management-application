@@ -1,0 +1,293 @@
+/* ManageTasks.css */
+
+/* --- Reset & Base (scoped) --- */
+.manage-tasks-container,
+.manage-tasks-container * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- Page Background --- */
+.manage-tasks-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.manage-tasks-inner {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* --- Page Title --- */
+.manage-tasks-inner > h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    letter-spacing: 0.5px;
+}
+
+/* --- Section Headings --- */
+.manage-tasks-inner > h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #2d2f45;
+    margin-bottom: 0.25rem;
+    padding-left: 0.75rem;
+    border-left: 4px solid #667eea;
+}
+
+/* --- Panels (shared card style) --- */
+.manage-tasks-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    padding: 2rem;
+    animation: manageTasksFadeIn 0.5s ease-out;
+}
+
+/* ===== Assign Task Form ===== */
+.manage-tasks-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.manage-tasks-card form input,
+.manage-tasks-card form select,
+.manage-tasks-card form textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    font-size: 1rem;
+    font-family: inherit;
+    color: #333;
+    background: #f7f8fc;
+    border: 1.5px solid #e2e5ee;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.manage-tasks-card form input::placeholder,
+.manage-tasks-card form textarea::placeholder {
+    color: #9aa0b4;
+}
+
+.manage-tasks-card form input:focus,
+.manage-tasks-card form select:focus,
+.manage-tasks-card form textarea:focus {
+    background: #ffffff;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+/* Textarea specifics */
+.manage-tasks-card form textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* Custom select dropdown arrow */
+.manage-tasks-card form select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7087' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+}
+
+/* Submit button */
+.manage-tasks-card form button[type="submit"] {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+    margin-top: 0.5rem;
+}
+
+.manage-tasks-card form button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.45);
+}
+
+.manage-tasks-card form button[type="submit"]:active {
+    transform: translateY(0);
+    opacity: 0.9;
+}
+
+.manage-tasks-card form button[type="submit"]:focus-visible {
+    outline: 3px solid rgba(102, 126, 234, 0.5);
+    outline-offset: 2px;
+}
+
+/* ===== All Tasks List ===== */
+.tasks-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* Individual task card */
+.task-card {
+    background: #f7f8fc;
+    border: 1.5px solid #e2e5ee;
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.task-card:hover {
+    transform: translateY(-3px);
+    border-color: #667eea;
+    box-shadow: 0 10px 24px rgba(102, 126, 234, 0.2);
+}
+
+.task-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2d2f45;
+    margin-bottom: 0.25rem;
+}
+
+.task-card > p {
+    font-size: 0.9rem;
+    color: #6b7087;
+    line-height: 1.5;
+}
+
+/* Description gets slightly muted, clamped to 3 lines */
+.task-card .task-description {
+    color: #6b7087;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* --- Badges (status & priority) --- */
+.task-badge {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    border-radius: 999px;
+    line-height: 1.6;
+}
+
+/* Priority variants */
+.task-badge.priority-low {
+    background: #dcfce7;
+    color: #15803d;
+}
+.task-badge.priority-medium {
+    background: #fef9c3;
+    color: #a16207;
+}
+.task-badge.priority-high {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Status variants */
+.task-badge.status-pending {
+    background: #fef9c3;
+    color: #a16207;
+}
+.task-badge.status-in-progress,
+.task-badge.status-inprogress {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+.task-badge.status-completed {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* Delete button */
+.task-card button {
+    margin-top: 0.75rem;
+    padding: 0.6rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.task-card button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+}
+
+.task-card button:active {
+    transform: translateY(0);
+    opacity: 0.9;
+}
+
+.task-card button:focus-visible {
+    outline: 3px solid rgba(239, 68, 68, 0.5);
+    outline-offset: 2px;
+}
+
+/* Empty state */
+.tasks-list:empty::after {
+    content: "No tasks yet.";
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #9aa0b4;
+    font-size: 0.95rem;
+    padding: 2rem 0;
+}
+
+/* --- Fade In Animation --- */
+@keyframes manageTasksFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 600px) {
+    .manage-tasks-card {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .manage-tasks-inner > h1 {
+        font-size: 1.5rem;
+    }
+
+    .tasks-list {
+        grid-template-columns: 1fr;
+    }
+}
